@@ -4,10 +4,231 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Paaras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400..700&family=Instrument+Serif:ital@1&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
+
+  <div class="top">
+    <header>
+      <nav class="navbar" aria-label="Main">
+        <a class="logo" href="/">Paaras</a>
+        <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <p class="hero-tagline">Independent perspective / Est 2026</p>
+      <br>
+      <h1 class="hero-quote">Small <span class="quote-accent">ideas</span> can go far.</h1>
+      <br>
+      <p class="hero-subline">The home of our favourite projects.</p>
+
+    </section>
+  </div>
+
+  <main>
+    <section class="cards" id="projects" aria-label="Projects">
+      <article class="card">
+        <div class="card-image">
+          <!-- Cosmic Cliffs, Carina Nebula. Credit: NASA, ESA, CSA, STScI -->
+          <img src="images/card-1.jpg" alt="Orange clouds of gas and bright stars in the Carina Nebula">
+          <div class="card-label">
+            <p class="card-number">01/03</p>
+            <p class="card-caption">The first sketch</p>
+          </div>
+        </div>
+        <div class="card-content">
+          <p class="card-tagline">Where it starts</p>
+          <h2 class="card-quote">Every project begins as a question.</h2>
+          <p class="card-story">Before there is a plan, there is something we want to understand. This is how a passing thought becomes a project.</p>
+          <button class="card-button" type="button" aria-haspopup="dialog">
+            Explore the whole story
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M9 5h10v10"/></svg>
+            </span>
+          </button>
+          <!-- Full story, shown in the pop-up -->
+          <div class="card-full" hidden>
+            <p>Most projects do not start with a clear plan. They start with a small question that will not go away: why does this work the way it does, and could it work better?</p>
+            <p>We write the question down, talk about it and sketch a few answers. Many of those sketches lead nowhere, and that is fine. Each one tells us a little more about what we are really asking.</p>
+            <p>When one idea is still interesting a week later, we know it is worth building.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-image">
+          <!-- Whirlpool Galaxy (M51). Credit: NASA, ESA, Hubble -->
+          <img src="images/card-2.jpg" alt="The spiral arms of the Whirlpool Galaxy">
+          <div class="card-label">
+            <p class="card-number">02/03</p>
+            <p class="card-caption">Behind the build</p>
+          </div>
+        </div>
+        <div class="card-content">
+          <p class="card-tagline">How it grows</p>
+          <h2 class="card-quote">Good work takes a few wrong turns.</h2>
+          <p class="card-story">The finished version only shows the path that worked. Here is a look at the ones that did not, and what they taught us.</p>
+          <button class="card-button" type="button" aria-haspopup="dialog">
+            Explore the whole story
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M9 5h10v10"/></svg>
+            </span>
+          </button>
+          <!-- Full story, shown in the pop-up -->
+          <div class="card-full" hidden>
+            <p>A finished project looks simple. What you do not see are the versions that came before it, the ones that were too slow, too busy or just not right.</p>
+            <p>We have learned to make those mistakes early. A rough version built quickly tells us more than a perfect plan, because we can see it, use it and change it.</p>
+            <p>Every wrong turn rules something out, and what is left is usually better than what we first imagined.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-image">
+          <!-- Earthset, Artemis II. Credit: NASA -->
+          <img src="images/card-3.jpg" alt="Earth setting behind the surface of the Moon">
+          <div class="card-label">
+            <p class="card-number">03/03</p>
+            <p class="card-caption">Looking ahead</p>
+          </div>
+        </div>
+        <div class="card-content">
+          <p class="card-tagline">What comes next</p>
+          <h2 class="card-quote">Finished is just a new beginning.</h2>
+          <p class="card-story">Sharing a project is when it starts to change. Other people find new uses for it, and new questions follow.</p>
+          <button class="card-button" type="button" aria-haspopup="dialog">
+            Explore the whole story
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M9 5h10v10"/></svg>
+            </span>
+          </button>
+          <!-- Full story, shown in the pop-up -->
+          <div class="card-full" hidden>
+            <p>It is tempting to think of a launch as the end. In practice, it is the first time anyone else gets to have an opinion.</p>
+            <p>People use things in ways we did not expect. They notice what is missing and ask for things we had not thought of. Those conversations often become the start of the next project.</p>
+            <p>So we try to leave a little room in everything we make, for whatever comes after it.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Note from Paaras Sharma -->
+    <section class="note" id="about">
+      <p class="note-tagline">A note from Paaras Sharma</p>
+      <h2 class="section-quote">Look up more often.<br><span class="quote-accent">The rest will follow.</span></h2>
+      <p class="section-text">Paaras is a place to slow down and wonder. We collect ideas, follow the questions behind them, and share what we find along the way.</p>
+    </section>
+
+    <!-- Contact box -->
+    <section class="contact" id="contact">
+      <p class="note-tagline">Start a conversation</p>
+      <h2 class="section-quote">Got an idea worth sharing?</h2>
+      <p class="section-text">Tell us what you are working on, and we can see where it goes.</p>
+      <button class="card-button contact-button" type="button" aria-haspopup="dialog">
+        Let’s connect
+        <span class="card-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M9 5h10v10"/></svg>
+        </span>
+      </button>
+      <p class="contact-small">Meet curious minds and a like-minded community.</p>
+    </section>
+  </main>
+
+  <!-- Pop-up: filled in by script.js with the story of the clicked card -->
+  <dialog class="popup" aria-labelledby="popup-quote">
+    <div class="popup-box">
+      <button class="popup-close" type="button" aria-label="Close">&times;</button>
+      <p class="card-tagline" id="popup-tagline"></p>
+      <h1 class="popup-quote" id="popup-quote"></h1>
+      <div class="popup-story" id="popup-story"></div>
+      <p class="popup-author">Perspective by Paaras</p>
+    </div>
+  </dialog>
+
+  <!-- Contact form pop-up -->
+  <dialog class="popup" id="contact-popup" aria-labelledby="contact-title">
+    <div class="popup-box">
+      <div class="popup-top">
+        <p class="note-tagline">Start a conversation</p>
+        <button class="popup-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <h1 class="popup-quote" id="contact-title">Let’s connect</h1>
+      <p class="section-text">Share a little about yourself with the Paaras community.</p>
+
+      <form class="contact-form">
+        <label for="full-name">Full name (required)</label>
+        <input id="full-name" name="name" type="text" autocomplete="name" pattern=".*\S.*" title="Enter your full name" required>
+
+        <label for="email">Email address (required)</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="reason">What brings you here? (optional)</label>
+        <textarea id="reason" name="reason" rows="4"></textarea>
+
+        <p class="form-note">Preview your details to check them.</p>
+        <button class="form-button" type="submit">Preview</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Preview pop-up: filled in by script.js with the form answers -->
+  <dialog class="popup" id="preview-popup" aria-labelledby="preview-title">
+    <div class="popup-box">
+      <div class="popup-top">
+        <p class="note-tagline">Preview</p>
+        <button class="popup-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <h1 class="popup-quote" id="preview-title">Your details</h1>
+      <dl class="preview-list">
+        <div>
+          <dt>Full name</dt>
+          <dd id="preview-name"></dd>
+        </div>
+        <div>
+          <dt>Email address</dt>
+          <dd id="preview-email"></dd>
+        </div>
+        <div id="preview-reason-row">
+          <dt>What brings you here?</dt>
+          <dd id="preview-reason"></dd>
+        </div>
+      </dl>
+      <button class="form-button" id="edit-button" type="button">Edit details</button>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <a class="logo" href="/">Paaras</a>
+    <div class="social-links">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>
+      </a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8h.01M12 16v-5M12 13a2 2 0 0 1 4 0v3"/></svg>
+      </a>
+    </div>
+    <div class="footer-text">
+      <p>© 2026 Paaras</p>
+      <p>Stay curious and look up</p>
+    </div>
+  </footer>
 
 </body>
 </html>

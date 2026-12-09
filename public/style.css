@@ -1,3 +1,26 @@
+/* Space on both sides: content stays centered, 1140px wide at most */
+:root {
+  --background: #111310;
+  --surface: #20271a;     /* cards, contact box, pop-ups */
+  --divider: #34382e;     /* borders and lines */
+  --card-border: #343e28;
+  --text: #f1f0e9;        /* headlines, logo, links, buttons */
+  --text-body: #a4a79d;   /* paragraphs */
+  --text-muted: #8d9087;  /* small caps labels */
+  --accent: #d4ed9b;      /* italic serif words */
+  --accent-link: #c9e193; /* arrows, Let’s connect, label dots */
+  --deep-purple: #2c1837; /* image tone */
+  --purple-glow: #3b2144;
+  --input-border: #7d8570;
+
+  color-scheme: dark;
+  --font-sans: "DM Sans", "Manrope", system-ui, sans-serif; /* headlines + body */
+  --font-serif: "Instrument Serif", Georgia, serif;         /* italic accent words */
+  --font-label: "DM Mono", ui-monospace, monospace;         /* labels + numbering */
+
+  --page-space: max(24px, 5%, (100% - 1140px) / 2);
+}
+
 *,
 *::before,
 *::after {
@@ -6,7 +29,712 @@
   padding: 0;
 }
 
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
 img {
   display: block;
   max-width: 100%;
+}
+
+/* Top navigation + hero: 370px together */
+.top {
+  display: flex;
+  flex-direction: column;
+  min-height: 370px;
+}
+
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  margin-inline: var(--page-space);
+  padding-block: 12px;
+  border-bottom: 1px solid var(--divider);
+}
+
+/* Small tagline with a dot, above the quote */
+.hero-tagline,
+.card-tagline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero-tagline::before,
+.card-tagline::before {
+  flex: none;
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-link);
+}
+
+/* Hero quote: 64px on every screen */
+.hero-quote {
+  font-size: 64px;
+  line-height: 1.1;
+}
+
+.hero-subline {
+  margin-top: 24px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.hero-card {
+  max-width: 480px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Navigation bar */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-inline: var(--page-space);
+  padding-block: 16px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.navbar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding-block: 8px;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
+
+/* Circular hamburger button: hidden on larger screens */
+.menu-button {
+  display: none;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .hero {
+    margin-inline: 0;
+    padding-inline: var(--page-space);
+  }
+
+  .navbar {
+    position: relative;
+    margin-inline: 0;
+    padding-inline: var(--page-space);
+  }
+
+  .menu-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--divider);
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .menu-button span {
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px var(--page-space);
+    border-bottom: 1px solid var(--divider);
+    background: var(--background);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding-block: 12px;
+  }
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  gap: 32px;
+  margin: 32px var(--page-space);
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--card-border);
+  background: var(--surface);
+}
+
+.card-image {
+  position: relative;
+  min-height: 380px;
+}
+
+.card-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Purple tone: turns the dark parts of the photo purple */
+.card-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle, var(--purple-glow), var(--deep-purple));
+  mix-blend-mode: lighten;
+}
+
+/* Purple fade so the white label stays readable on any image */
+.card-image::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 120px;
+  z-index: 1;
+  background: linear-gradient(rgb(44 24 55 / 80%), transparent);
+}
+
+.card-label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  color: #fff;
+  letter-spacing: 0.1em;
+}
+
+.card-number {
+  font-size: 13px;
+}
+
+.card-caption {
+  margin-top: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+}
+
+.card-quote {
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.card-story {
+  margin: 16px 0 24px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.card-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  padding: 0 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--divider);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The circle around the arrow appears on hover */
+.card-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  transition: border-color 0.2s;
+}
+
+.card-button:hover .card-arrow,
+.card-button:focus-visible .card-arrow {
+  border-color: currentColor;
+}
+
+/* Pop-up */
+.popup {
+  width: min(720px, 100% - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  border: 1px solid var(--card-border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.popup::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+.popup-box {
+  position: relative;
+  padding: 48px;
+}
+
+.popup-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.popup-quote {
+  font-size: 40px;
+  line-height: 1.15;
+}
+
+.popup-story {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--divider);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.popup-author {
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+/* Stop the page scrolling behind the pop-up */
+html:has(.popup[open]) {
+  overflow: hidden;
+}
+
+/* Cards on tablet and mobile: image on top, text below */
+@media (max-width: 1024px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+
+  /* The image fades out and is gone by the end of the quote */
+  .card-image img,
+  .card-image::before {
+    -webkit-mask-image: linear-gradient(#000 35%, rgb(0 0 0 / 12%) 65%, transparent);
+    mask-image: linear-gradient(#000 35%, rgb(0 0 0 / 12%) 65%, transparent);
+  }
+
+  /* Pull the tagline and quote up over the faded part */
+  .card-content {
+    position: relative;
+    z-index: 1;
+    margin-top: -130px;
+  }
+}
+
+/* Tablet: all three cards side by side in a single row */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    grid-template-rows: auto 1fr;
+  }
+
+  .card-image {
+    min-height: 360px;
+  }
+
+  .card-content {
+    padding: 16px;
+  }
+
+  .card-quote {
+    font-size: 22px;
+  }
+
+  .card-button {
+    font-size: 13px;
+  }
+}
+
+/* Cards and pop-up on mobile */
+@media (max-width: 640px) {
+  .cards {
+    margin-inline: 0;
+    padding-inline: var(--page-space);
+  }
+
+  .card-image {
+    min-height: 360px;
+  }
+
+  .card-content {
+    padding: 24px;
+  }
+
+  .card-quote {
+    font-size: 28px;
+  }
+
+  .popup-box {
+    padding: 48px 24px 24px;
+  }
+
+  .popup-quote {
+    font-size: 32px;
+  }
+}
+
+/* Outline stars that follow the mouse */
+.cursor-star {
+  position: fixed;
+  z-index: 100;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  /* Shows as black on light areas and white on dark photos */
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+html {
+  background: var(--background); /* gives the stars a colour to blend with */
+}
+
+/* Note and contact sections */
+.note,
+.contact {
+  margin: 48px var(--page-space);
+}
+
+.contact {
+  padding: 48px;
+  border: 1px solid var(--card-border);
+  background: var(--surface);
+}
+
+/* Same as the other taglines, without the dot */
+.note-tagline {
+  margin-bottom: 24px;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.section-quote {
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.quote-accent {
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 1.2em;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.section-text {
+  max-width: 600px;
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.contact-button {
+  margin-top: 40px;
+}
+
+.contact-small {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .contact {
+    padding: 32px 24px;
+  }
+
+  .section-quote {
+    font-size: 28px;
+  }
+}
+
+/* Contact form and preview pop-ups */
+.popup-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.popup-top .note-tagline {
+  margin-bottom: 0;
+}
+
+.popup-top .popup-close {
+  position: static;
+  margin-right: -14px; /* lines the × up with the edge of the form */
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+}
+
+.contact-form label {
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 0;
+  background: var(--background);
+  color: inherit;
+  font: inherit;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.form-note {
+  padding-top: 16px;
+  border-top: 1px solid var(--divider);
+  font-size: 13px;
+}
+
+.form-button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--text);
+  background: var(--text);
+  color: var(--background);
+  font: inherit;
+  cursor: pointer;
+}
+
+.form-button:hover {
+  background: transparent;
+  color: var(--text);
+}
+
+.preview-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.preview-list dt {
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.preview-list dd {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+  .popup-top {
+    margin-top: -24px;
+  }
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 16px var(--page-space) 48px;
+  text-align: center;
+}
+
+.footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.social-links {
+  display: flex;
+  gap: 16px;
+}
+
+/* 44px circles, easy to tap; the outline shows on hover */
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  transition: border-color 0.2s;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+  border-color: currentColor;
+}
+
+.footer-text {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding-top: 24px;
+  border-top: 1px solid var(--divider);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* On phones the line runs the full width, like the others */
+@media (max-width: 640px) {
+  .footer {
+    padding-inline: 0;
+  }
+}
+
+/* Labels and numbering */
+.hero-tagline,
+.card-tagline,
+.note-tagline,
+.card-number,
+.card-caption {
+  font-family: var(--font-label);
+  letter-spacing: 0.05em;
+}
+
+/* Text colours */
+.hero-subline,
+.card-story,
+.section-text,
+.contact-small,
+.popup-story,
+.popup-author,
+.form-note,
+.preview-list dt,
+.footer-text {
+  color: var(--text-body);
+}
+
+.hero-tagline,
+.card-tagline,
+.note-tagline {
+  color: var(--text-muted);
+}
+
+.card-arrow,
+.contact-button {
+  color: var(--accent-link);
+}
+
+/* The italic word in the hero keeps the 64px size */
+.hero-quote .quote-accent {
+  font-size: 1em;
+}
+
+/* Desktop: two cards in the first row, the third takes the full row below */
+@media (min-width: 1025px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .card:nth-child(-n + 2) {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .card:nth-child(-n + 2) .card-content {
+    padding: 24px;
+  }
+
+  .card:nth-child(-n + 2) .card-quote {
+    font-size: 26px;
+  }
+
+  .card:nth-child(3) {
+    grid-column: 1 / -1;
+  }
 }
